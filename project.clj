@@ -27,9 +27,9 @@
    "test-all"  ["do" ["test-clj"] ["test-cljs"]]}
   :profiles
   {:provided {:dependencies [[org.clojure/clojurescript "1.10.439"]]}
-   :test {:dependencies [[org.mozilla/rhino "1.9.1"]]}
+   :test {:dependencies [[org.mozilla/rhino "1.9.3"]]}
    :dev {:dependencies [[criterium "0.4.6"]]
          :jvm-opts ^:replace {}}
    :1.10 {:dependencies [[org.clojure/clojure "1.10.0"]]}
    :1.11 {:dependencies [[org.clojure/clojure "1.11.2"]]}
-   :1.12 {:dependencies [[org.clojure/clojure "1.12.4"]]}})
+   :1.12 {:dependencies [[org.clojure/clojure "1.12.8"]]}})
