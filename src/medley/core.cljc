@@ -773,9 +773,9 @@
                 (lazy-seq
                  (let [ss (mapv seq cs)]
                    (if (some identity ss)
-                     (let [res (apply f nil (mapv #(if % (first %) val) ss))]
+                     (let [res (apply f [] (mapv #(if % (first %) val) ss))]
                        (cond (reduced? res) (f (deref res))
-                             (nil? res) (step (mapv rest ss))
+                             (empty? res) (step (mapv rest ss))
                              :else (concat res (lazy-seq (step (mapv rest ss))))))
-                     (f nil)))))]
+                     (f [])))))]
      (step (conj colls c1)))))

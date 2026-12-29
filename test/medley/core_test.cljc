@@ -610,6 +610,9 @@
             [:missing :missing 4 4]
             [:missing :missing :missing 5]]
            (take 6 (m/sequence-padded (map vector) :missing [nil nil nil] (range 4) (range 5) (range 10))))))
+  (testing "xform that emits multiple values per step"
+    (is (= [1 :a 2 :missing]
+           (m/sequence-padded (comp (map vector) cat) :missing [1 2] [:a]))))
   (testing "slightly more complex xform"
     (let [xf
           (comp
