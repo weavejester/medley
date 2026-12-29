@@ -301,7 +301,9 @@
     (is (= (m/dedupe-by count [])
            []))
     (is (= (m/dedupe-by first ["foo" "faa" "boom" "bar"])
-           ["foo" "boom"])))
+           ["foo" "boom"]))
+    (is (= (m/dedupe-by identity [:medley.core/none :medley.core/none 1])
+           [:medley.core/none 1])))
 
   (testing "transucers"
     (is (= (into [] (m/dedupe-by count) ["a" "b" "bc" "bcd" "cd"])
@@ -309,7 +311,10 @@
     (is (= (into [] (m/dedupe-by count) [])
            []))
     (is (= (into [] (m/dedupe-by first) ["foo" "faa" "boom" "bar"])
-           ["foo" "boom"]))))
+           ["foo" "boom"]))
+    (is (= (into [] (m/dedupe-by identity)
+                 [:medley.core/none :medley.core/none 1])
+           [:medley.core/none 1]))))
 
 (deftest test-take-upto
   (testing "sequences"
@@ -394,6 +399,9 @@
            [[1 1] [2 2 1 1] [3 3 3]]))
     (is (= (sequence (m/partition-between <) [1 2 3 4]) '([1] [2] [3] [4])))
     (is (= (into [] (m/partition-between <) [4 3 2 1]) [[4 3 2 1]]))
+    (is (= (into [] (m/partition-between (fn [_ _] true))
+                 [:medley.core/none 1 2])
+           [[:medley.core/none] [1] [2]]))
     (is (= (transduce (m/partition-between <)
                       (completing (fn [coll x]
                                     (cond-> (conj coll x) (= [8] x) reduced)))

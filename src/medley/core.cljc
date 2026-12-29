@@ -4,6 +4,11 @@
   (:refer-clojure :exclude [abs boolean? ex-cause ex-message random-uuid regexp?
                             uuid uuid?]))
 
+(def ^:private none
+  #?(:clj  (Object.)
+     :cljr (System.Object.)
+     :cljs (js/Object.)))
+
 (defn find-first
   "Finds the first item in a collection that matches a predicate. Returns a
   transducer when no collection is provided."
@@ -397,7 +402,7 @@
   stateful transducer when no collection is provided."
   ([f]
    (fn [rf]
-     (let [pv (volatile! ::none)]
+     (let [pv (volatile! none)]
        (fn
          ([] (rf))
          ([result] (rf result))
@@ -405,7 +410,7 @@
           (let [prior @pv
                 fx    (f x)]
             (vreset! pv fx)
-            (if (= prior fx)
+            (if (and (not (identical? prior none)) (= prior fx))
               result
               (rf result x))))))))
   ([f coll]
@@ -458,7 +463,7 @@
      (let [part #?(:clj  (java.util.ArrayList.)
                    :cljr (System.Collections.ArrayList.)
                    :cljs (array-list))
-           prev (volatile! ::none)]
+           prev (volatile! none)]
        (fn
          ([] (rf))
          ([result]
@@ -471,7 +476,7 @@
          ([result input]
           (let [p @prev]
             (vreset! prev input)
-            (if (or (#?(:cljs keyword-identical? :default identical?) p ::none)
+            (if (or (identical? p none)
                     (not (pred p input)))
               (do (#?(:cljr .Add :default .add) part input)
                   result)
