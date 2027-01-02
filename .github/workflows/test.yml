@@ -11,7 +11,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: 'zulu'
-          java-version: '8'
+          java-version: '17'
 
       - name: Prepare dotnet
         uses: xt0rted/setup-dotnet@v1.5.0
