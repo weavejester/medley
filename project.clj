@@ -23,7 +23,7 @@
   :doo {:paths {:rhino "lein run -m org.mozilla.javascript.tools.shell.Main"}}
   :aliases
   {"test-cljs" ["doo" "rhino" "test" "once"]
-   "test-clj"  ["with-profile" "default:+1.10:+1.11:+1.12" "test"]
+   "test-clj"  ["with-profile" "default:+1.10:+1.11:+1.12:+1.13" "test"]
    "test-all"  ["do" ["test-clj"] ["test-cljs"]]}
   :profiles
   {:provided {:dependencies [[org.clojure/clojurescript "1.10.439"]]}
@@ -32,4 +32,5 @@
          :jvm-opts ^:replace {}}
    :1.10 {:dependencies [[org.clojure/clojure "1.10.0"]]}
    :1.11 {:dependencies [[org.clojure/clojure "1.11.2"]]}
-   :1.12 {:dependencies [[org.clojure/clojure "1.12.8"]]}})
+   :1.12 {:dependencies [[org.clojure/clojure "1.12.8"]]}
+   :1.13 {:dependencies [[org.clojure/clojure "1.13.0-alpha12"]]}})
